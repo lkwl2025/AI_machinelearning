@@ -1,0 +1,18 @@
+{
+  "name": "Lunge_Form_Guide",
+  "video_path": "data/raw_videos/Lunge_Form_Guide.mp4",
+  "fps": 30.0,
+  "resolution": "1080x1920",
+  "total_frames": 954,
+  "detected_frames": 952,
+  "missing_frames": 2,
+  "detection_rate": 0.9979,
+  "model_complexity": 2,
+  "smooth_landmarks": true,
+  "min_detection_confidence": 0.5,
+  "min_tracking_confidence": 0.5,
+  "drop_undetected": false,
+  "out_of_frame_rate": 0.0,
+  "out_of_frame_top_joints": {},
+  "source_url": "https://youtube.com/shorts/RR12_IShaOI"
+}

@@ -1,0 +1,19 @@
+{
+  "RAW squat": {
+    "frames": 254,
+    "fps": 30.0,
+    "missing_frames": 0,
+    "missing_ratio": 0.0,
+    "mean_speed": 0.2693,
+    "mean_accel": 7.16,
+    "p95_accel": 20.29,
+    "bone_cv_mean": 0.0593,
+    "bone_cv_max": 0.1457,
+    "bone_cv_worst": "R_foot",
+    "foot_y_min": -0.8432,
+    "foot_y_mean": -0.6222,
+    "foot_y_std": 0.1797,
+    "mean_visibility": 0.9071,
+    "low_visibility_ratio": 0.0696
+  }
+}

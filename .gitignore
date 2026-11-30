@@ -1,0 +1,30 @@
+# OS / editor
+.DS_Store
+.vscode/
+__pycache__/
+*.py[cod]
+
+# 원본 영상은 올리지 않는다 (키포인트 파일만 업로드)
+data/raw_videos/
+
+# 수업 예제용 MNIST 데이터셋 (64MB)
+data/MNIST/
+
+# 재생성 가능한 산출물
+#   data/processed  <- python p1_2_post_processing.py --preset all
+#   data/unity_demo <- python a3_export_unity.py
+#   data/dataset    <- python p2_create_dataset.py
+data/processed/
+data/unity_demo/
+data/dataset/
+checkpoints/
+
+# 2차 과제(MNIST) 산출물 — 이번 과제와 무관
+baseline_loss.png
+baseline_predictions.png
+cnn_loss.png
+cnn_predictions.png
+cnn_mnist.pth
+comparison.png
+my_digits/
+my_digits_result.png
