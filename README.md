@@ -1,14 +1,12 @@
-# 기말 프로젝트 — Video-based Human Action Recognition
+# 기말 프로젝트: Video-based Human Action Recognition
 
 AI & Machine Learning · 20233528 이기욱 · 1분반
 
-영상에서 MediaPipe BlazePose로 3D 키포인트를 추출하고, MLP로 운동 동작을 분류한다.
-대상 클래스: **squat / lunge / jumping_jack**
+영상에서 MediaPipe BlazePose로 3D 키포인트를 뽑고, MLP로 운동 동작을 분류한다.
+분류 대상은 squat, lunge, jumping_jack 세 가지다.
 
-> **현재 상태** — 키포인트 추출(p1)과 후처리(p1_2) 완료, 학습/평가(p2~p4) 진행 중.
-> 클래스당 영상이 2편 이상 모이면 `p2`부터 그대로 재현된다.
-
----
+키포인트 추출(p1)과 후처리(p1_2)까지 끝냈고 학습(p2~p4)은 진행 중이다.
+클래스당 영상이 2편 이상 모이면 p2부터 바로 돌아간다.
 
 ## 1. 환경
 
@@ -18,79 +16,66 @@ conda activate ai_ml_final
 pip install -r requirements.txt
 ```
 
-Python 3.10 · macOS (Apple M1 Pro)
-`mediapipe==0.10.21` 고정이 필요한 이유는 부록 1절 참고.
-
----
+Python 3.10, macOS (Apple M1 Pro)에서 작업했다.
+mediapipe를 0.10.21로 고정해야 하는 이유는 부록 1절에 적어 두었다.
 
 ## 2. 실행 순서
 
-**이 레포에는 원본 영상이 없다.** 개인정보·저작권 문제로 제외했고
-(`data/raw_videos/`는 `.gitignore` 처리), 키포인트 파일만 올라가 있다.
-따라서 재현은 **p1_2(후처리)부터** 시작한다.
+원본 영상은 이 레포에 없다. 개인정보와 저작권 문제로 `data/raw_videos/`를
+`.gitignore` 처리했고 키포인트 파일만 올려 두었다. 그래서 재현은 p1_2부터 시작한다.
 
 ```bash
 cd scripts
 
-# ① (선택) 영상 -> 키포인트. 영상을 직접 준비한 경우에만 실행
-python p1_create_raw_keypoints.py --class-name squat --url "<영상 URL>"
+# ① 영상에서 키포인트 추출 (영상을 따로 준비한 경우에만)
+python p1_create_raw_keypoints.py --class-name squat --url "영상 URL"
 
-# ② 후처리 — 결측 보간 -> 메디안 -> Savitzky-Golay -> 높이 보정
+# ② 후처리: 결측 보간, 메디안 필터, Savitzky-Golay, 높이 보정
 python p1_2_post_processing.py --preset all
 
-# ③ 데이터셋 생성 — 영상 단위 train/val 분리, labels.json 생성
+# ③ 데이터셋 생성 (labels.json 포함)
 python p2_create_dataset.py
 
-# ④ baseline MLP 학습 — checkpoints/best_mlp.pth 저장
+# ④ MLP 학습, checkpoints/best_mlp.pth 저장
 python p3_train_mlp.py
 
-# ⑤ 추론 / 평가
+# ⑤ 추론
 python p4_predict.py
 ```
 
-`p2`는 **클래스당 영상이 최소 2편** 있어야 동작한다 (프레임 단위가 아니라 영상 단위로
-train/val을 나누기 때문이다. 한 영상의 프레임이 양쪽에 들어가면 leakage로 정확도가
-100 %로 뜬다).
+p2는 클래스당 영상이 최소 2편 있어야 돌아간다. train/val을 프레임이 아니라 영상
+단위로 나누기 때문이다. 한 영상의 프레임이 양쪽에 섞이면 데이터 누수가 생겨서
+정확도가 100%로 나온다.
 
-### 데모
+데모는 후처리 전후를 3D로 비교해서 보여준다.
 
 ```bash
-python p1_2_post_processing.py --preset ours --visualize <영상이름>
-# viser 뷰어: http://localhost:8080 — 후처리 전/후를 3D로 동시 재생
+python p1_2_post_processing.py --preset ours --visualize 영상이름
 ```
 
----
+실행하면 http://localhost:8080 에서 viser 뷰어가 열린다.
 
-## 3. 결과 요약
+## 3. 결과
 
-학습 결과(정확도 · confusion matrix)는 영상 수집 후 `results/`에 추가한다.
+아직 학습을 돌리지 못했다. 지금 가진 키포인트는 squat 1편(254프레임),
+lunge 1편(954프레임)이고 jumping_jack은 없다. 영상을 더 모은 뒤 정확도와
+confusion matrix를 `results/`에 넣을 예정이다.
 
-| 항목 | 값 |
-|---|---|
-| 클래스 | squat / lunge / jumping_jack |
-| 보유 키포인트 | squat 1편(254프레임) · lunge 1편(954프레임) |
-| Test accuracy | — |
-| Confusion matrix | — |
+데이터 준비 단계에서 측정한 수치는 부록 5절에 정리되어 있다.
 
-데이터 준비 단계의 정량 결과는 부록 5절에 정리돼 있다.
+## 4. 레포에 올리지 않은 것
 
----
-
-## 4. 업로드하지 않은 것
-
-| 경로 | 이유 |
-|---|---|
-| `data/raw_videos/` | 원본 영상 — 개인정보 / 저작권 |
-| `data/processed/`, `data/dataset/`, `data/unity_demo/` | 스크립트로 재생성 |
-| `data/MNIST/` | 수업 예제 데이터셋 (64 MB) |
-| `checkpoints/` | 학습 산출물 — 작은 가중치는 최종 제출 시 포함 |
+* `data/raw_videos/` : 원본 영상, 개인정보와 저작권 때문에 제외
+* `data/processed/`, `data/dataset/`, `data/unity_demo/` : 위 명령으로 다시 만들어진다
+* `data/MNIST/` : 수업 예제 데이터셋 (64MB)
+* `checkpoints/` : 학습 결과물, 최종 제출 때 작은 가중치만 포함할 예정
 
 ---
 
-# 부록 — Assignment 3: 3D Motion Data Post-Processing
+# 부록: Assignment 3 (3D Motion Data Post-Processing)
 
-아래는 데이터 준비 단계(3차 과제)의 기록이다. 후처리 파이프라인의 설계 근거와
-검증 결과가 들어 있어 그대로 남겨 둔다.
+데이터 준비 단계에 해당하는 3차 과제 기록이다. 후처리 순서를 왜 그렇게 잡았는지,
+그 결과가 어땠는지가 들어 있어 남겨 둔다.
 
 AI & Machine Learning · 20233528 이기욱 · 1분반
 
@@ -185,10 +170,7 @@ python a3_export_unity.py
 | `scripts/p2~p4_*.py` | 수업 제공 원본 (기말에서 사용) |
 | `utils/viser_test.py` | 수업 제공 3D 뷰어 |
 | `data/raw_keypoints/` | 클래스별 키포인트 (`squat/`, `lunge/`) |
-| `report/` | 그림, `comparison.md`, 보고서 PPT |
-
-`scripts/ex2_mnist.py`, `mnist_cnn.py`, `compare_models.py`, `predict_my_digit.py`와
-루트의 `*.png`, `cnn_mnist.pth`는 2차 과제(MNIST) 산출물로 이번 과제와 무관하다.
+| `report/` | 그림, `comparison.md` |
 
 ### p1_create_raw_keypoints.py 변경점
 

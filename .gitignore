@@ -28,3 +28,13 @@ cnn_mnist.pth
 comparison.png
 my_digits/
 my_digits_result.png
+
+# 2차 과제(MNIST) 스크립트 — 기말과 무관
+scripts/ex2_mnist.py
+scripts/ex2_mnist_original_backup.py
+scripts/mnist_cnn.py
+scripts/compare_models.py
+scripts/predict_my_digit.py
+
+# 3차 과제 보고서 파일 (내용은 README 부록에 정리)
+report/*.pptx
