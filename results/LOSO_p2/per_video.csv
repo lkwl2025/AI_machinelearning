@@ -1,0 +1,13 @@
+split,video,true,pred,conf,window_acc,n_windows
+val,jumping_jack/WatchFit_1min_Jumping_Jacks,jumping_jack,jumping_jack,0.9841334223747253,0.9903846153846154,104
+val,lunge/IdealBodies_Stationary_Lunge,lunge,lunge,0.9999537467956543,1.0,20
+val,squat/ThriveTraining_Bench_Squat,squat,squat,0.9865568280220032,1.0,58
+test,jumping_jack/p2_jumping_jack_diag,jumping_jack,jumping_jack,0.9295000433921814,0.926829268292683,41
+test,jumping_jack/p2_jumping_jack_front,jumping_jack,jumping_jack,0.9067391753196716,0.9047619047619048,42
+test,jumping_jack/p2_jumping_jack_side,jumping_jack,jumping_jack,0.9064297676086426,0.926829268292683,41
+test,lunge/p2_lunge_diag,lunge,jumping_jack,0.6789513826370239,0.2857142857142857,70
+test,lunge/p2_lunge_front,lunge,lunge,0.5650231838226318,0.4861111111111111,72
+test,lunge/p2_lunge_side,lunge,jumping_jack,0.8700326085090637,0.11428571428571428,70
+test,squat/p2_squat_diag,squat,squat,0.9999051690101624,1.0,68
+test,squat/p2_squat_front,squat,squat,0.9999714493751526,1.0,65
+test,squat/p2_squat_side,squat,squat,0.9978156089782715,1.0,68

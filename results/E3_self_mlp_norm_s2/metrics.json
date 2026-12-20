@@ -1,0 +1,72 @@
+{
+  "tag": "E3_self_mlp_norm_s2",
+  "args": {
+    "tag": "E3_self_mlp_norm_s2",
+    "model": "mlp",
+    "feature": "norm",
+    "mirror": false,
+    "dropout": null,
+    "epochs": 30,
+    "batch_size": 16,
+    "lr": 0.001,
+    "seed": 2,
+    "note": "seed repeat"
+  },
+  "labels": [
+    "jumping_jack",
+    "lunge",
+    "squat"
+  ],
+  "n_params": 388739,
+  "input_shape": [
+    30,
+    99
+  ],
+  "best_epoch": 3,
+  "val": {
+    "window_acc": 1.0,
+    "window_f1": 1.0,
+    "video_acc": 1.0
+  },
+  "test": {
+    "window_acc": 0.8972375690607735,
+    "window_f1": 0.8975115712153694,
+    "video_acc": 0.9444444444444444
+  },
+  "confusion": {
+    "val": [
+      [
+        104,
+        0,
+        0
+      ],
+      [
+        0,
+        20,
+        0
+      ],
+      [
+        0,
+        0,
+        58
+      ]
+    ],
+    "test": [
+      [
+        243,
+        0,
+        2
+      ],
+      [
+        50,
+        272,
+        35
+      ],
+      [
+        0,
+        6,
+        297
+      ]
+    ]
+  }
+}

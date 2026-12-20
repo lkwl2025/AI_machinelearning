@@ -1,0 +1,72 @@
+{
+  "tag": "LOSO_mirror_p4",
+  "args": {
+    "tag": "LOSO_mirror_p4",
+    "model": "mlp",
+    "feature": "norm",
+    "mirror": true,
+    "dropout": null,
+    "epochs": 30,
+    "batch_size": 16,
+    "lr": 0.001,
+    "seed": 42,
+    "note": "LOSO mirror"
+  },
+  "labels": [
+    "jumping_jack",
+    "lunge",
+    "squat"
+  ],
+  "n_params": 388739,
+  "input_shape": [
+    30,
+    99
+  ],
+  "best_epoch": 21,
+  "val": {
+    "window_acc": 1.0,
+    "window_f1": 1.0,
+    "video_acc": 1.0
+  },
+  "test": {
+    "window_acc": 0.8934010152284264,
+    "window_f1": 0.8925689390728341,
+    "video_acc": 1.0
+  },
+  "confusion": {
+    "val": [
+      [
+        104,
+        0,
+        0
+      ],
+      [
+        0,
+        20,
+        0
+      ],
+      [
+        0,
+        0,
+        58
+      ]
+    ],
+    "test": [
+      [
+        120,
+        0,
+        1
+      ],
+      [
+        36,
+        103,
+        5
+      ],
+      [
+        0,
+        0,
+        129
+      ]
+    ]
+  }
+}

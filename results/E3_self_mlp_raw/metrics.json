@@ -1,0 +1,72 @@
+{
+  "tag": "E3_self_mlp_raw",
+  "args": {
+    "tag": "E3_self_mlp_raw",
+    "model": "mlp",
+    "feature": "raw",
+    "mirror": false,
+    "dropout": null,
+    "epochs": 30,
+    "batch_size": 16,
+    "lr": 0.001,
+    "seed": 42,
+    "note": "baseline + p2,p3 in train"
+  },
+  "labels": [
+    "jumping_jack",
+    "lunge",
+    "squat"
+  ],
+  "n_params": 388739,
+  "input_shape": [
+    30,
+    99
+  ],
+  "best_epoch": 16,
+  "val": {
+    "window_acc": 1.0,
+    "window_f1": 1.0,
+    "video_acc": 1.0
+  },
+  "test": {
+    "window_acc": 0.7723756906077348,
+    "window_f1": 0.7738360570750954,
+    "video_acc": 0.8333333333333334
+  },
+  "confusion": {
+    "val": [
+      [
+        104,
+        0,
+        0
+      ],
+      [
+        0,
+        20,
+        0
+      ],
+      [
+        0,
+        0,
+        58
+      ]
+    ],
+    "test": [
+      [
+        241,
+        4,
+        0
+      ],
+      [
+        120,
+        205,
+        32
+      ],
+      [
+        0,
+        50,
+        253
+      ]
+    ]
+  }
+}

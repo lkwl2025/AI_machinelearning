@@ -1,0 +1,5 @@
+group,name,window_acc,video_acc,n_videos,n_windows
+view,diag,0.99,1.0,3,103
+view,front,1.0,1.0,3,112
+view,side,0.98,1.0,3,102
+person,p3,0.991,1.0,9,317

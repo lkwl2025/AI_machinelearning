@@ -1,0 +1,72 @@
+{
+  "tag": "E4_mirror_s42",
+  "args": {
+    "tag": "E4_mirror_s42",
+    "model": "mlp",
+    "feature": "norm",
+    "mirror": true,
+    "dropout": null,
+    "epochs": 30,
+    "batch_size": 16,
+    "lr": 0.001,
+    "seed": 42,
+    "note": "left/right mirror augmentation"
+  },
+  "labels": [
+    "jumping_jack",
+    "lunge",
+    "squat"
+  ],
+  "n_params": 388739,
+  "input_shape": [
+    30,
+    99
+  ],
+  "best_epoch": 10,
+  "val": {
+    "window_acc": 1.0,
+    "window_f1": 1.0,
+    "video_acc": 1.0
+  },
+  "test": {
+    "window_acc": 0.8861878453038674,
+    "window_f1": 0.8853655840692144,
+    "video_acc": 0.9444444444444444
+  },
+  "confusion": {
+    "val": [
+      [
+        104,
+        0,
+        0
+      ],
+      [
+        0,
+        20,
+        0
+      ],
+      [
+        0,
+        0,
+        58
+      ]
+    ],
+    "test": [
+      [
+        242,
+        0,
+        3
+      ],
+      [
+        97,
+        257,
+        3
+      ],
+      [
+        0,
+        0,
+        303
+      ]
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+split,video,true,pred,conf,window_acc,n_windows
+val,jumping_jack/WatchFit_1min_Jumping_Jacks,jumping_jack,jumping_jack,0.985851526260376,0.9903846153846154,104
+val,lunge/IdealBodies_Stationary_Lunge,lunge,lunge,0.9999863505363464,1.0,20
+val,squat/ThriveTraining_Bench_Squat,squat,squat,0.9998800754547119,1.0,58

@@ -1,0 +1,72 @@
+{
+  "tag": "LOSO_p2",
+  "args": {
+    "tag": "LOSO_p2",
+    "model": "mlp",
+    "feature": "norm",
+    "mirror": false,
+    "dropout": null,
+    "epochs": 30,
+    "batch_size": 16,
+    "lr": 0.001,
+    "seed": 42,
+    "note": "LOSO"
+  },
+  "labels": [
+    "jumping_jack",
+    "lunge",
+    "squat"
+  ],
+  "n_params": 388739,
+  "input_shape": [
+    30,
+    99
+  ],
+  "best_epoch": 5,
+  "val": {
+    "window_acc": 0.9945054945054945,
+    "window_f1": 0.9902596127410549,
+    "video_acc": 1.0
+  },
+  "test": {
+    "window_acc": 0.7039106145251397,
+    "window_f1": 0.6764754912503331,
+    "video_acc": 0.7777777777777778
+  },
+  "confusion": {
+    "val": [
+      [
+        103,
+        1,
+        0
+      ],
+      [
+        0,
+        20,
+        0
+      ],
+      [
+        0,
+        0,
+        58
+      ]
+    ],
+    "test": [
+      [
+        114,
+        8,
+        2
+      ],
+      [
+        149,
+        63,
+        0
+      ],
+      [
+        0,
+        0,
+        201
+      ]
+    ]
+  }
+}

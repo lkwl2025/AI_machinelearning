@@ -1,0 +1,72 @@
+{
+  "tag": "E1_norm",
+  "args": {
+    "tag": "E1_norm",
+    "model": "mlp",
+    "feature": "norm",
+    "mirror": false,
+    "dropout": null,
+    "epochs": 30,
+    "batch_size": 16,
+    "lr": 0.001,
+    "seed": 42,
+    "note": "view normalisation (pelvis origin, hip line rotated to +x, torso scale)"
+  },
+  "labels": [
+    "jumping_jack",
+    "lunge",
+    "squat"
+  ],
+  "n_params": 388739,
+  "input_shape": [
+    30,
+    99
+  ],
+  "best_epoch": 9,
+  "val": {
+    "window_acc": 0.9945054945054945,
+    "window_f1": 0.9902596127410549,
+    "video_acc": 1.0
+  },
+  "test": {
+    "window_acc": 0.912707182320442,
+    "window_f1": 0.9119344705685085,
+    "video_acc": 0.9444444444444444
+  },
+  "confusion": {
+    "val": [
+      [
+        103,
+        1,
+        0
+      ],
+      [
+        0,
+        20,
+        0
+      ],
+      [
+        0,
+        0,
+        58
+      ]
+    ],
+    "test": [
+      [
+        239,
+        6,
+        0
+      ],
+      [
+        56,
+        285,
+        16
+      ],
+      [
+        1,
+        0,
+        302
+      ]
+    ]
+  }
+}

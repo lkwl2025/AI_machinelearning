@@ -1,0 +1,24 @@
+tag,model,feature,mirror,params,best_epoch,val_win_acc,val_f1,test_win_acc,test_f1,test_video_acc,note
+E0_baseline,mlp,raw,False,388739,8,0.995,0.99,,,,"provided baseline MLP, raw MediaPipe world coords"
+E0_baseline_test,mlp,raw,False,388739,8,0.995,0.99,0.783,0.78,0.778,"baseline MLP, raw coords, YouTube-only train"
+E1_norm,mlp,norm,False,388739,9,0.995,0.99,0.913,0.912,0.944,"view normalisation (pelvis origin, hip line rotated to +x, torso scale)"
+E2_cnn_norm,cnn,norm,False,52739,7,0.995,0.99,0.852,0.857,0.889,1D-CNN over time
+E2b_gru_norm,gru,norm,False,31875,8,0.995,0.99,0.704,0.703,0.722,GRU over time
+E3_self_mlp_raw,mlp,raw,False,388739,16,1.0,1.0,0.772,0.774,0.833,"baseline + p2,p3 in train"
+E3_self_cnn_norm,cnn,norm,False,52739,5,1.0,1.0,0.857,0.855,0.889,"best chain + p2,p3 in train"
+E3_self_mlp_norm,mlp,norm,False,388739,5,1.0,1.0,0.906,0.908,1.0,"norm MLP + p2,p3 in train"
+E1_norm_s1,mlp,norm,False,388739,22,1.0,1.0,0.857,0.856,0.889,seed repeat
+E1_norm_s2,mlp,norm,False,388739,7,0.995,0.99,0.893,0.893,0.889,seed repeat
+E3_self_mlp_norm_s1,mlp,norm,False,388739,8,1.0,1.0,0.882,0.88,0.944,seed repeat
+E3_self_mlp_norm_s2,mlp,norm,False,388739,3,1.0,1.0,0.897,0.898,0.944,seed repeat
+E4_mirror_s42,mlp,norm,True,388739,10,1.0,1.0,0.886,0.885,0.944,left/right mirror augmentation
+E4_mirror_s1,mlp,norm,True,388739,15,1.0,1.0,0.91,0.909,1.0,left/right mirror augmentation
+E4_mirror_s2,mlp,norm,True,388739,8,1.0,1.0,0.909,0.909,1.0,left/right mirror augmentation
+LOSO_p1,mlp,norm,False,388739,9,1.0,1.0,0.902,0.9,1.0,LOSO
+LOSO_mirror_p1,mlp,norm,True,388739,20,1.0,1.0,0.949,0.946,1.0,LOSO mirror
+LOSO_p2,mlp,norm,False,388739,5,0.995,0.99,0.704,0.676,0.778,LOSO
+LOSO_mirror_p2,mlp,norm,True,388739,5,0.995,0.99,0.754,0.738,0.778,LOSO mirror
+LOSO_p3,mlp,norm,False,388739,13,1.0,1.0,0.991,0.991,1.0,LOSO
+LOSO_mirror_p3,mlp,norm,True,388739,12,1.0,1.0,0.991,0.991,1.0,LOSO mirror
+LOSO_p4,mlp,norm,False,388739,8,1.0,1.0,0.886,0.885,1.0,LOSO
+LOSO_mirror_p4,mlp,norm,True,388739,21,1.0,1.0,0.893,0.893,1.0,LOSO mirror
