@@ -1,0 +1,16 @@
+class,file,url,title,view,start_s,end_s,frames,detection_rate
+squat,squat/Bodyweight_Squats.npz,https://youtube.com/shorts/-5LhNSMBrEs,Bodyweight Squats,side,0,8.5,254,1.0
+squat,squat/CrossFit_Air_Squat.npz,https://www.youtube.com/watch?v=a_fb6Kz7FQg,Air Squat with Chris Spealler,diagonal,0,29.5,708,0.9746
+squat,squat/VIGEO_Bodyweight_Squat.npz,https://www.youtube.com/watch?v=KqxdF3kArBs,Bodyweight (BW) Squat,front+diagonal,15,37,660,1.0
+squat,squat/UCLA_Air_Squat.npz,https://www.youtube.com/watch?v=zhGVm7IBPuY,BHIP How to: Air Squat,front,23,41,539,1.0
+squat,squat/ThriveTraining_Bench_Squat.npz,https://www.youtube.com/watch?v=YFR1MEOZNXQ,Bodyweight Bench Squat,diagonal,0,29.8,894,1.0
+lunge,lunge/Lunge_Form_Guide.npz,https://youtube.com/shorts/RR12_IShaOI,#런지 자세 이것만 알아도 됩니다! #하체 #하체운동 #런지운동 #다리운동,side+front (switch at frame 532),0,31.8,954,0.9979
+lunge,lunge/FitnessBlender_Alternating_Lunge.npz,https://www.youtube.com/watch?v=tTej-ax9XiA,"Lunge, Alternating",side+front,2,26,720,0.9958
+lunge,lunge/CouryBuehler_Alternating_Lunges.npz,https://www.youtube.com/watch?v=RPRF2mUD8Y0,Alternating Lunges,front+side,4,41,888,0.9685
+lunge,lunge/Carmichael_Body_Weight_Lunges.npz,https://www.youtube.com/watch?v=rKh41FO_eao,Body Weight Lunges,front+side,3,29,780,0.9385
+lunge,lunge/IdealBodies_Stationary_Lunge.npz,https://www.youtube.com/watch?v=vM7MAQzVQ8w,Stationary Bodyweight Lunge,side,5.5,16.2,321,1.0
+jumping_jack,jumping_jack/FitnessBlender_Jumping_Jacks.npz,https://www.youtube.com/watch?v=c4DAnQ6DtF8,Jumping Jacks,front+side,2,23,630,0.973
+jumping_jack,jumping_jack/FitMind_30s_Jumping_Jacks.npz,https://www.youtube.com/watch?v=l4n-PvP1-Js,30 Seconds Jumping Jacks Workout,front+side,0,32,960,1.0
+jumping_jack,jumping_jack/FitnessWithForm_Jumping_Jack.npz,https://www.youtube.com/watch?v=kqSmqzs9M5g,Learn how to do Jumping Jacks in 30 secs,front,3,21,540,0.9907
+jumping_jack,jumping_jack/WatchFit_1min_Jumping_Jacks.npz,https://www.youtube.com/watch?v=rVVfBaY6VL4,Jumping Jacks one minute challenge to tone up upper and lower body.,front,6,70,1600,0.9894
+jumping_jack,jumping_jack/LeapFitness_Jumping_Jacks.npz,https://www.youtube.com/watch?v=2W4ZNSwoW_4,How to Do: JUMPING JACKS,front,12.2,32,495,1.0

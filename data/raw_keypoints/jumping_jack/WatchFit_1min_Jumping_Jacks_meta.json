@@ -1,0 +1,24 @@
+{
+  "name": "WatchFit_1min_Jumping_Jacks",
+  "video_path": "data/raw_videos/WatchFit_1min_Jumping_Jacks.mp4",
+  "fps": 25.0,
+  "resolution": "1280x720",
+  "total_frames": 1600,
+  "detected_frames": 1583,
+  "missing_frames": 17,
+  "detection_rate": 0.9894,
+  "model_complexity": 2,
+  "smooth_landmarks": true,
+  "min_detection_confidence": 0.5,
+  "min_tracking_confidence": 0.5,
+  "drop_undetected": false,
+  "out_of_frame_rate": 0.0131,
+  "out_of_frame_top_joints": {
+    "31": 0.0106
+  },
+  "source_url": "https://www.youtube.com/watch?v=rVVfBaY6VL4",
+  "source_title": "Jumping Jacks one minute challenge to tone up upper and lower body.",
+  "trim_start_s": 6.0,
+  "trim_end_s": 70.0,
+  "view": "front"
+}

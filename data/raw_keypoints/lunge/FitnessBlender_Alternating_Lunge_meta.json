@@ -1,0 +1,22 @@
+{
+  "name": "FitnessBlender_Alternating_Lunge",
+  "video_path": "data/raw_videos/FitnessBlender_Alternating_Lunge.mp4",
+  "fps": 29.97,
+  "resolution": "1280x720",
+  "total_frames": 720,
+  "detected_frames": 717,
+  "missing_frames": 3,
+  "detection_rate": 0.9958,
+  "model_complexity": 2,
+  "smooth_landmarks": true,
+  "min_detection_confidence": 0.5,
+  "min_tracking_confidence": 0.5,
+  "drop_undetected": false,
+  "out_of_frame_rate": 0.0,
+  "out_of_frame_top_joints": {},
+  "source_url": "https://www.youtube.com/watch?v=tTej-ax9XiA",
+  "source_title": "Lunge, Alternating",
+  "trim_start_s": 2.0,
+  "trim_end_s": 26.0,
+  "view": "side+front"
+}

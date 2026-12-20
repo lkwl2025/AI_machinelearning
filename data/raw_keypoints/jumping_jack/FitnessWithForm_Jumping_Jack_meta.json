@@ -1,0 +1,22 @@
+{
+  "name": "FitnessWithForm_Jumping_Jack",
+  "video_path": "data/raw_videos/FitnessWithForm_Jumping_Jack.mp4",
+  "fps": 30.0,
+  "resolution": "1280x720",
+  "total_frames": 540,
+  "detected_frames": 535,
+  "missing_frames": 5,
+  "detection_rate": 0.9907,
+  "model_complexity": 2,
+  "smooth_landmarks": true,
+  "min_detection_confidence": 0.5,
+  "min_tracking_confidence": 0.5,
+  "drop_undetected": false,
+  "out_of_frame_rate": 0.0,
+  "out_of_frame_top_joints": {},
+  "source_url": "https://www.youtube.com/watch?v=kqSmqzs9M5g",
+  "source_title": "Learn how to do Jumping Jacks in 30 secs",
+  "trim_start_s": 3.0,
+  "trim_end_s": 21.0,
+  "view": "front"
+}

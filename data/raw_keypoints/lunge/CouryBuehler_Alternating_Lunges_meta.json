@@ -1,0 +1,22 @@
+{
+  "name": "CouryBuehler_Alternating_Lunges",
+  "video_path": "data/raw_videos/CouryBuehler_Alternating_Lunges.mp4",
+  "fps": 23.976,
+  "resolution": "1280x720",
+  "total_frames": 888,
+  "detected_frames": 860,
+  "missing_frames": 28,
+  "detection_rate": 0.9685,
+  "model_complexity": 2,
+  "smooth_landmarks": true,
+  "min_detection_confidence": 0.5,
+  "min_tracking_confidence": 0.5,
+  "drop_undetected": false,
+  "out_of_frame_rate": 0.0,
+  "out_of_frame_top_joints": {},
+  "source_url": "https://www.youtube.com/watch?v=RPRF2mUD8Y0",
+  "source_title": "Alternating Lunges",
+  "trim_start_s": 4.0,
+  "trim_end_s": 41.0,
+  "view": "front+side"
+}
