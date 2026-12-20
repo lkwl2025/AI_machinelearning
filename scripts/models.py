@@ -1,13 +1,5 @@
-"""
-Models compared in the experiments. All take x: (batch, 30, 99) and return logits.
-
-ActionMLP  : provided baseline. Flattens 30 x 99 = 2970 numbers into one vector,
-             so the order of frames is not built into the model.
-ActionCNN  : 1D convolution along time. Each filter looks at 5 consecutive frames
-             of all 99 coordinates, so it learns short motion patterns
-             (e.g. "pelvis goes down then up") wherever they occur in the window.
-ActionGRU  : recurrent model that reads the 30 frames in order.
-"""
+# 실험에 쓴 모델. 입력 (B, 30, 99), 출력 logits
+# MLP: 제공 베이스라인 / CNN: 시간축 1D conv / GRU: 순서대로 읽는 RNN
 import torch
 import torch.nn as nn
 
@@ -45,7 +37,7 @@ class ActionCNN(nn.Module):
 
     def forward(self, x):                 # x: (B, T, F)
         h = self.conv(x.transpose(1, 2))  # (B, hidden, T)
-        h = h.mean(dim=2)                 # global average over time
+        h = h.mean(dim=2)                 # 시간축 평균
         return self.head(h)
 
 
@@ -56,7 +48,7 @@ class ActionGRU(nn.Module):
         self.head = nn.Sequential(nn.Dropout(dropout), nn.Linear(hidden, num_classes))
 
     def forward(self, x):
-        _, h = self.gru(x)                # h: (1, B, hidden) last hidden state
+        _, h = self.gru(x)                # 마지막 hidden state
         return self.head(h[-1])
 
 

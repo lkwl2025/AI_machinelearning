@@ -1,19 +1,6 @@
-"""
-p6: figures for the final report, built only from files already in results/ and
-data/ (no retraining). Run after p3 (and p5) have produced results/<tag>/.
-
-  python scripts/p6_report_figures.py
-
-Writes results/figures/:
-  01_experiments.png       test window accuracy per experiment (mean +- std over seeds)
-  02_view_accuracy.png     front / diagonal / side accuracy for E0, E1, E4
-  03_confusion_E0_E1_E4.png  test confusion matrices side by side
-  04_loso_heatmap.png      person x (class, view) accuracy, each person held out (LOSO, mirror)
-  05_loso_mirror.png       LOSO accuracy per person, without vs with mirror augmentation
-  06_failure_timeline.png  window-by-window class probability, p4_lunge_side vs p1_lunge_side
-  07_lead_leg.png          lunge accuracy split by which leg is in front (p1 vs p4)
-  dataset_stats.csv        windows per class and split
-"""
+# p6: 보고서 그림 생성 (results/figures/). p3, p5 결과만 읽고 재학습은 안 함
+#
+# python scripts/p6_report_figures.py
 import json
 import sys
 from pathlib import Path
@@ -36,7 +23,7 @@ RES = ROOT / "results"
 OUT = RES / "figures"
 OUT.mkdir(parents=True, exist_ok=True)
 
-# Korean font if one is installed (macOS: AppleGothic), otherwise default
+# 한글 폰트
 for name in ["AppleGothic", "Apple SD Gothic Neo", "Malgun Gothic", "NanumGothic",
              "Noto Sans CJK KR", "WenQuanYi Zen Hei"]:
     if any(f.name == name for f in font_manager.fontManager.ttflist):
@@ -62,7 +49,7 @@ def mean_std(tags):
     return v.mean(), (v.std(ddof=1) if len(v) > 1 else 0.0), len(v)
 
 
-# ---------------------------------------------------------------- 01 experiments
+# 01 실험별 정확도
 rows = [
     ("E0\n베이스라인\n(원본 좌표)", ["E0_baseline_test"], GRAY),
     ("E1\n시점 정규화", ["E1_norm", "E1_norm_s1", "E1_norm_s2"], BLUE),
@@ -89,7 +76,7 @@ fig.tight_layout()
 fig.savefig(OUT / "01_experiments.png")
 plt.close(fig)
 
-# ---------------------------------------------------------------- 02 view accuracy
+# 02 시점별 정확도
 
 
 def view_acc(tags):
@@ -120,7 +107,7 @@ fig.tight_layout()
 fig.savefig(OUT / "02_view_accuracy.png")
 plt.close(fig)
 
-# ---------------------------------------------------------------- 03 confusion
+# 03 혼동 행렬
 mats = []
 for tag, title in [("E0_baseline_test", "E0 베이스라인"), ("E1_norm", "E1 시점 정규화"),
                    ("E4_mirror_s42", "E4 최종 (seed 42)")]:
@@ -146,7 +133,7 @@ fig.tight_layout()
 fig.savefig(OUT / "03_confusion_E0_E1_E4.png")
 plt.close(fig)
 
-# ---------------------------------------------------------------- 04 LOSO heatmap
+# 04 LOSO 사람 x 시점
 people = ["p1", "p2", "p3", "p4"]
 facing = {"p1": "왼쪽", "p2": "오른쪽", "p3": "왼쪽", "p4": "오른쪽"}
 cols = [(c, v) for c in LABELS for v in ["front", "diag", "side"]]
@@ -178,7 +165,7 @@ fig.tight_layout()
 fig.savefig(OUT / "04_loso_heatmap.png")
 plt.close(fig)
 
-# ---------------------------------------------------------------- 05 LOSO mirror
+# 05 LOSO 반전 전후
 fig, ax = plt.subplots(figsize=(7.5, 4))
 w = 0.36
 for k, (pre, name, c) in enumerate([("LOSO_", "반전 없음", GRAY), ("LOSO_mirror_", "반전 증강 (최종)", ORANGE)]):
@@ -196,7 +183,7 @@ fig.tight_layout()
 fig.savefig(OUT / "05_loso_mirror.png")
 plt.close(fig)
 
-# ---------------------------------------------------------------- 06 failure timeline
+# 06 실패 클립 구간별 확률
 model = build_model("mlp", num_classes=3)
 model.load_state_dict(torch.load(ROOT / "checkpoints" / "E4_mirror_s42.pth", map_location="cpu"))
 model.eval()
@@ -232,10 +219,8 @@ fig.tight_layout()
 fig.savefig(OUT / "06_failure_timeline.png")
 plt.close(fig)
 
-# ---------------------------------------------------------------- 07 lead leg
-# Alternating lunge: in each window find the deepest frame (lowest pelvis) and call the
-# leg whose knee is nearer the camera-depth front (larger z after normalisation) the
-# lead leg. Simple heuristic, used only to split windows into two groups.
+# 07 앞다리별 런지 정확도
+# 구간에서 골반이 가장 낮은 프레임을 찾고, 정규화 후 z가 더 큰 무릎을 앞다리로 봄
 
 
 def lead_leg_accuracy(clip):
@@ -274,7 +259,7 @@ plt.close(fig)
 json.dump({g: {L: {"acc": round(v[0], 1), "n": v[1]} for L, v in r.items()} for g, r in res.items()},
           open(OUT / "07_lead_leg.json", "w"), ensure_ascii=False, indent=1)
 
-# ---------------------------------------------------------------- dataset stats
+# 데이터 구간 수
 ds = ROOT / "data" / "dataset" / "windows.npz"
 if ds.exists():
     d = np.load(ds)

@@ -1,19 +1,7 @@
-"""
-p3: train one experiment setting and save everything needed for the report.
-
-Examples
-  python scripts/p3_train.py --tag E0_baseline --model mlp --feature raw
-  python scripts/p3_train.py --tag E1_norm     --model mlp --feature norm
-  python scripts/p3_train.py --tag E2_cnn      --model cnn --feature norm
-
-Each run writes results/<tag>/:
-  metrics.json             accuracy / macro-F1 on val and test (window and video level)
-  confusion_val.png        confusion matrix on validation windows
-  confusion_test.png       confusion matrix on my own test videos
-  curves.png               train/val loss and accuracy per epoch
-  per_video.csv            prediction for every val/test video (for failure analysis)
-and appends one row to results/experiments.csv. Model: checkpoints/<tag>.pth
-"""
+# p3: 실험 하나 학습 + 결과 저장 (results/<tag>/, checkpoints/<tag>.pth)
+#
+# python scripts/p3_train.py --tag E0_baseline --model mlp --feature raw
+# python scripts/p3_train.py --tag E4_mirror_s42 --model mlp --feature norm --mirror --seed 42
 import argparse
 import csv
 import json
@@ -62,7 +50,7 @@ def predict(model, X, device):
 
 
 def evaluate(prob, y, vid):
-    """window-level and video-level (average probability over the video's windows)."""
+    # 구간 정확도 + 영상 정확도(구간 확률 평균)
     if len(y) == 0:
         return None, []
     pred = prob.argmax(1)
@@ -101,7 +89,7 @@ def main():
     names = [k for k, _ in sorted(labels.items(), key=lambda kv: kv[1])]
 
     Xw_train, y_train = d["X_train"], d["y_train"]
-    if a.mirror:  # augmentation: training only
+    if a.mirror:  # 증강은 학습 데이터에만
         Xw_train = np.concatenate([Xw_train, np.stack([mirror(w) for w in Xw_train])])
         y_train = np.concatenate([y_train, y_train])
 
@@ -144,7 +132,7 @@ def main():
         hist["val_loss"].append(vl); hist["val_acc"].append(va)
         print(f"Epoch {epoch:02d}/{a.epochs} | train loss {tl/len(y_train):.4f} acc {tc/len(y_train):.3f}"
               f" | val loss {vl:.4f} acc {va:.3f}")
-        if va > best_acc:  # same rule as the baseline: keep the best validation epoch
+        if va > best_acc:  # 검증 정확도 최고 에폭 저장
             best_acc, best_epoch = va, epoch
             torch.save(model.state_dict(), ckpt)
 

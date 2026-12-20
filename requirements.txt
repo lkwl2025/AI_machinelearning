@@ -1,9 +1,9 @@
-# AI & ML 기말 프로젝트 — Video-based Human Action Recognition
+# AI & ML 기말 프로젝트: Video-based Human Action Recognition
 # Python 3.10 (conda env: ai_ml_final)
 # 설치:  pip install -r requirements.txt
 
 # --- 키포인트 추출 (p1), 데모 (p4) ---
-mediapipe==0.10.21          # 1.x에서 mp.solutions 제거됨 — 반드시 고정
+mediapipe==0.10.21          # 1.x에서 mp.solutions 제거됨: 반드시 고정
 opencv-python==4.11.0.86
 numpy<2                     # mediapipe 0.10.x가 numpy 1.x 기준 빌드
 pytubefix                   # YouTube 영상 다운로드 (p1)

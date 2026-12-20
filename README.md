@@ -13,7 +13,7 @@ AI & Machine Learning · 20233528 이기욱 · 1분반
 | 실험 | 바꾼 것 | 테스트 구간 정확도 | 테스트 영상 정확도 |
 |---|---|---|---|
 | E0 | 제공 베이스라인 MLP, 원본 좌표 | 78.3% | 77.8% |
-| E1 | 입력: 시점 정규화 | 91.3% (seed 3회 88.8 ± 2.8) | 94.4% |
+| E1 | 입력: 시점 정규화 | 91.3% (seed 3회 88.8 ± 2.8) | 94.4% (seed 3회 90.7%) |
 | E2 | 모델: 1D-CNN / GRU | 85.2% / 70.4% | 88.9% / 72.2% |
 | E3 | 데이터: 직접 촬영 p2·p3 학습 추가 | 89.5 ± 1.2% (seed 3회) | 96.3% |
 | **E4 (최종)** | 학습: 좌우 반전 증강 | **90.2 ± 1.4%** (seed 3회) | **98.1%** |
@@ -159,11 +159,11 @@ python p1_create_raw_keypoints.py --class-name squat \
 python p1_create_raw_keypoints.py --class-name lunge \
        --url "https://youtube.com/shorts/RR12_IShaOI"
 
-# ② 문제 진단 — 그림 5장 + 정량 지표
+# ② 문제 진단: 그림 5장 + 정량 지표
 python a3_diagnose.py -i ../data/raw_keypoints/squat/<name>.npz -l RAW \
                       -o ../report/squat_raw
 
-# ③ 후처리 — 8개 preset 전부 생성
+# ③ 후처리: 8개 preset 전부 생성
 python p1_2_post_processing.py --preset all
 
 # ④ 전후 비교표 + 막대그래프
@@ -198,13 +198,12 @@ python a3_export_unity.py
 
 | 경로 | 내용 |
 |---|---|
-| `scripts/p1_create_raw_keypoints.py` | **수정** — 키포인트 추출 |
-| `scripts/p1_2_post_processing.py` | **수정** — 후처리, preset 8종 |
-| `scripts/a3_motion.py` | **신규** — 입출력 / 품질 지표 / 필터 (numpy만 사용) |
-| `scripts/a3_diagnose.py` | **신규** — 문제 진단 그림과 지표 |
-| `scripts/a3_compare.py` | **신규** — preset 비교표와 막대그래프 |
-| `scripts/a3_export_unity.py` | **신규** — Unity용 before/after CSV |
-| `scripts/*_ORIGINAL_backup.py` | 수업 제공 원본 (비교용, 미수정) |
+| `scripts/p1_create_raw_keypoints.py` | **수정**: 키포인트 추출 |
+| `scripts/p1_2_post_processing.py` | **수정**: 후처리, preset 8종 |
+| `scripts/a3_motion.py` | **신규**: 입출력 / 품질 지표 / 필터 (numpy만 사용) |
+| `scripts/a3_diagnose.py` | **신규**: 문제 진단 그림과 지표 |
+| `scripts/a3_compare.py` | **신규**: preset 비교표와 막대그래프 |
+| `scripts/a3_export_unity.py` | **신규**: Unity용 before/after CSV |
 | `scripts/p2~p4_*.py` | 수업 제공 원본 (기말에서 사용) |
 | `utils/viser_test.py` | 수업 제공 3D 뷰어 |
 | `data/raw_keypoints/` | 클래스별 키포인트 (`squat/`, `lunge/`) |
@@ -212,16 +211,16 @@ python a3_export_unity.py
 
 ### p1_create_raw_keypoints.py 변경점
 
-1. **검출 실패 프레임 보존** — 원본은 `pose_world_landmarks`가 없는 프레임을 건너뛰어
+1. **검출 실패 프레임 보존**: 원본은 `pose_world_landmarks`가 없는 프레임을 건너뛰어
    시간축에 구멍이 생겨도 드러나지 않는다. NaN으로 자리를 남긴다.
-2. **이미지 좌표 동시 저장 + 프레임 이탈 집계** — 월드 좌표는 골반 기준이라 관절이 화면
+2. **이미지 좌표 동시 저장 + 프레임 이탈 집계**: 월드 좌표는 골반 기준이라 관절이 화면
    밖으로 나가도 값이 정상으로 보이고 검출률도 100 %로 찍힌다. 정규화 이미지 좌표(0~1)를
    `image_xy`로 함께 저장하고, 범위를 벗어난 관절 비율을 `out_of_frame_rate`로 기록한다.
    이 지표로 런지 후보 5편을 걸러 이탈률 0.0 %인 영상을 골랐다.
-3. **메타데이터 저장** — fps / 전체·검출 프레임 수 / 해상도 / 출처 URL을 `_meta.json`에 기록.
-4. **영상마다 Pose 인스턴스 재생성** — 원본은 전역 인스턴스를 재사용해 앞 영상의
+3. **메타데이터 저장**: fps / 전체·검출 프레임 수 / 해상도 / 출처 URL을 `_meta.json`에 기록.
+4. **영상마다 Pose 인스턴스 재생성**: 원본은 전역 인스턴스를 재사용해 앞 영상의
    추적 상태가 다음 영상 첫 프레임에 영향을 준다.
-5. **최고 해상도 스트림 선택** — 원본의 `.first()`는 해상도를 보지 않는다.
+5. **최고 해상도 스트림 선택**: 원본의 `.first()`는 해상도를 보지 않는다.
 6. `--class-name`, `--no-smooth-landmarks`, `--drop-undetected` 등 실험용 옵션 추가.
 
 ---

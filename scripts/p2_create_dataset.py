@@ -1,24 +1,9 @@
-"""
-p2: keypoints -> windows, split by VIDEO (never by window).
-
-  train / val : data/raw_keypoints/<class>/*.npz   (YouTube videos)
-  self-filmed : data/self_keypoints/<class>/p<N>_<class>_<view>.npz
-                (videos we filmed ourselves; p<N> = person id)
-  test        : self-filmed videos of the people given in --test-subjects.
-                A test person never appears in training or validation
-                (subject-independent split).
-
-Outputs (data/dataset/):
-  X_train.npy, y_train.npy, X_val.npy, y_val.npy   (N, 30, 99)  <- same as the
-                                                    provided baseline, raw coordinates
-  windows.npz   raw windows (N, 30, 33, 3) + labels + video name of every window,
-                for train / val / test. p3_train.py builds features from this file.
-  labels.json, split.json (which video went where)
-
-Run:  python scripts/p2_create_dataset.py --test-subjects p1
-      python scripts/p2_create_dataset.py --test-subjects p1 --include-self
-          (data experiment: also train on the self-filmed videos of the other people)
-"""
+# p2: 키포인트 -> 30프레임 구간, 영상 단위로 학습/검증/테스트 분할
+# 유튜브: data/raw_keypoints, 직접 촬영: data/self_keypoints (pN_동작_시점)
+# --test-subjects 로 지정한 사람은 테스트에만 사용
+# 결과: data/dataset/ (windows.npz, labels.json, split.json)
+#
+# python scripts/p2_create_dataset.py --test-subjects p1 p4 --include-self
 import argparse
 import json
 import sys
@@ -39,7 +24,7 @@ SEED = 42
 
 
 def split_video_paths(paths, rng):
-    """Split by video, not by individual window (windows overlap 50 %)."""
+    # 구간이 겹치므로 영상 단위로 나눔
     paths = list(paths)
     rng.shuffle(paths)
     if len(paths) < 2:
@@ -107,7 +92,7 @@ def build_dataset(test_subjects=(), include_self=False):
         out[f"X_{split}"], out[f"y_{split}"], out[f"vid_{split}"] = X, y, vid
     np.savez_compressed(OUTPUT_DIR / "windows.npz", **out)
 
-    # same files as the provided baseline (flattened joints, raw coordinates)
+    # 제공 베이스라인과 같은 형식
     for split in ("train", "val"):
         X = out[f"X_{split}"]
         np.save(OUTPUT_DIR / f"X_{split}.npy", X.reshape(len(X), 30, 99))

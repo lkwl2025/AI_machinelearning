@@ -1,17 +1,7 @@
-"""
-p5: per-view / per-person breakdown of the TEST split for one or more experiments.
-
-Reads results/<tag>/per_video.csv (written by p3_train.py). Every row there has the
-window accuracy and the number of windows of one video, so the accuracy of a group
-(view or person) is the window-weighted mean over its videos. No model is needed.
-
-Video names look like  <class>/p<N>_<class>_<view>   e.g. lunge/p1_lunge_side
-
-Writes results/<tag>/per_view.csv and prints a table.
-
-Run:  python scripts/p5_analyze.py E1_norm E2_cnn_norm
-      python scripts/p5_analyze.py            (all tags that have per_video.csv)
-"""
+# p5: 테스트 결과를 시점별 / 사람별로 나눠 정확도 계산 (results/<tag>/per_view.csv)
+#
+# python scripts/p5_analyze.py E1_norm E4_mirror_s42
+# python scripts/p5_analyze.py   (전체)
 import sys
 from pathlib import Path
 

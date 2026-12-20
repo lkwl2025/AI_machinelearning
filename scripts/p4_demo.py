@@ -1,25 +1,8 @@
-"""
-p4: demo on an unseen video. Draws the predicted exercise on every frame.
-
-  # from a raw video (runs MediaPipe first, same settings as p1)
-  python scripts/p4_demo.py --video path/to/p4_lunge_side.MOV --true lunge
-
-  # reuse the keypoints p1 already extracted (same name under data/self_keypoints)
-  python scripts/p4_demo.py --video data/self_train_videos/lunge/p4_lunge_side.MOV --use-saved
-
-Output: results/demo/<video name>_demo.mp4  (and a per-window csv next to it)
-
-What is on screen and why
-  - skeleton            : shows what the model actually sees (MediaPipe keypoints)
-  - big label           : prediction of the 1-second window centred on this frame
-  - three bars          : softmax probability of each class (confidence)
-  - frame colour        : green = prediction matches --true, red = wrong, grey = no answer given
-  - strip at the bottom : prediction of every window in the whole video, white line = now
-The model predicts one label per 30-frame window (stride 15), so each frame shows the
-window whose centre is closest. Window-level display was chosen because the report
-analyses window accuracy and the failure (p4_lunge_side) flips between classes
-inside one video; a single video-level label would hide that.
-"""
+# p4: 처음 보는 영상에 예측 결과를 그려서 mp4로 저장 (results/demo/)
+# 화면: 관절, 예측 라벨, 클래스별 확률 막대, 정답 여부 테두리(초록/빨강), 구간별 예측 띠
+#
+# python scripts/p4_demo.py --video 영상.MOV --true lunge
+# python scripts/p4_demo.py --video data/self_train_videos/lunge/p4_lunge_side.MOV --use-saved
 import argparse
 import json
 import subprocess
@@ -58,7 +41,7 @@ def parse_args():
 
 
 def get_keypoints(video, use_saved):
-    """-> world (T, 33, 3), image_xy (T, 33, 2) in 0..1, both indexed by frame."""
+    # world (T, 33, 3), 화면 좌표 (T, 33, 2)
     name = Path(video).stem
     if use_saved:
         hits = list((ROOT / "data" / "self_keypoints").glob(f"*/{name}.npz"))
@@ -81,7 +64,7 @@ def get_keypoints(video, use_saved):
 
 def predict_windows(world, model):
     ok = np.isfinite(world).all(axis=(1, 2))
-    frames = np.flatnonzero(ok)                       # same frame dropping as load_raw_keypoints
+    frames = np.flatnonzero(ok)                       # load_raw_keypoints와 같은 방식
     wins, starts = make_windows(world[ok])
     with torch.no_grad():
         prob = torch.softmax(model(torch.from_numpy(to_features(wins, "norm"))), 1).numpy()
@@ -98,7 +81,7 @@ def main():
     a = parse_args()
     if Path(a.labels).exists():
         labels = json.load(open(a.labels))                    # {"jumping_jack": 0, ...}
-    else:                                                     # p2 sorts class names
+    else:                                                     # p2와 같은 순서
         labels = {"jumping_jack": 0, "lunge": 1, "squat": 2}
     classes = [c for c, _ in sorted(labels.items(), key=lambda kv: kv[1])]
     model = build_model("mlp", num_classes=len(classes))
@@ -136,7 +119,7 @@ def main():
         if writer is None:
             writer = cv2.VideoWriter(str(tmp), cv2.VideoWriter_fourcc(*"mp4v"), fps, (W, H))
 
-        # skeleton
+        # 관절
         if idx < len(img_xy) and np.isfinite(img_xy[idx]).all():
             pts = (img_xy[idx] * [W, H]).astype(int)
             for i, j in EDGES:
@@ -149,7 +132,7 @@ def main():
         frame_col = GREY if true_idx is None else (GREEN if pred[k] == true_idx else RED)
         cv2.rectangle(frame, (0, 0), (W - 1, H - 1), frame_col, 10)
 
-        # label panel
+        # 라벨 패널
         panel_w = min(380, W - 40)
         overlay = frame.copy()
         cv2.rectangle(overlay, (20, 20), (20 + panel_w, 200), (25, 25, 25), -1)
@@ -167,7 +150,7 @@ def main():
             cv2.putText(frame, f"true: {NAMES[a.true]}  {mark}", (35, 190),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.5, frame_col, 1, cv2.LINE_AA)
 
-        # timeline strip of the whole clip
+        # 아래 구간별 예측 띠
         y0, x0, x1 = H - 40, 20, W - 20
         span = max(last - first, 1)
         for kk, cen in enumerate(centres):
@@ -183,7 +166,7 @@ def main():
     cap.release()
     writer.release()
 
-    # re-encode to H.264 so any player opens it (needs ffmpeg; otherwise keep mp4v)
+    # ffmpeg 있으면 H.264로 다시 인코딩
     try:
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(tmp), "-c:v", "libx264",
                         "-pix_fmt", "yuv420p", "-crf", "23", str(out)], check=True)

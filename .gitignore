@@ -18,7 +18,7 @@ data/processed/
 data/unity_demo/
 data/dataset/
 
-# 2차 과제(MNIST) 산출물 — 이번 과제와 무관
+# 2차 과제(MNIST) 산출물: 이번 과제와 무관
 baseline_loss.png
 baseline_predictions.png
 cnn_loss.png
@@ -28,7 +28,7 @@ comparison.png
 my_digits/
 my_digits_result.png
 
-# 2차 과제(MNIST) 스크립트 — 기말과 무관
+# 2차 과제(MNIST) 스크립트: 기말과 무관
 scripts/ex2_mnist.py
 scripts/ex2_mnist_original_backup.py
 scripts/mnist_cnn.py
@@ -38,7 +38,7 @@ scripts/predict_my_digit.py
 # 3차 과제 보고서 파일 (내용은 README 부록에 정리)
 report/*.pptx
 
-# 직접 촬영한 원본 영상 (개인 영상 — 업로드하지 않음)
+# 직접 촬영한 원본 영상 (개인 영상: 업로드하지 않음)
 data/self_train_videos/
 data/test_videos/
 
@@ -51,3 +51,9 @@ results/demo/keypoints/
 
 # 개인 시험 준비 자료
 report/exam_cheatsheet.*
+
+# 제출에서 뺀 파일 (로컬에만 보관)
+scripts/*_ORIGINAL_backup.py
+scripts/p3_train_mlp.py
+checkpoints/best_mlp.pth
+environment.yml
