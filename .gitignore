@@ -17,7 +17,6 @@ data/MNIST/
 data/processed/
 data/unity_demo/
 data/dataset/
-checkpoints/
 
 # 2차 과제(MNIST) 산출물 — 이번 과제와 무관
 baseline_loss.png
@@ -38,3 +37,17 @@ scripts/predict_my_digit.py
 
 # 3차 과제 보고서 파일 (내용은 README 부록에 정리)
 report/*.pptx
+
+# 직접 촬영한 원본 영상 (개인 영상 — 업로드하지 않음)
+data/self_train_videos/
+data/test_videos/
+
+# 영상은 어떤 경로든 올리지 않는다 (데모 MP4 포함)
+*.mp4
+*.MP4
+*.mov
+*.MOV
+results/demo/keypoints/
+
+# 개인 시험 준비 자료
+report/exam_cheatsheet.*

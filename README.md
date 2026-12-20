@@ -1,14 +1,29 @@
-# 기말 프로젝트: Video-based Human Action Recognition
+# 기말 프로젝트: 영상 기반 운동 동작 인식 (스쿼트 · 런지 · 점핑잭)
 
 AI & Machine Learning · 20233528 이기욱 · 1분반
 
-영상에서 MediaPipe BlazePose로 3D 키포인트를 뽑고, MLP로 운동 동작을 분류한다.
-분류 대상은 squat, lunge, jumping_jack 세 가지다.
+카메라 한 대로 찍은 영상에서 MediaPipe BlazePose 3D 관절 좌표를 뽑고, 1초(30프레임) 구간마다
+**스쿼트 / 런지 / 점핑잭**을 분류한다. 최종 모델은 **시점 정규화 + MLP + 직접 촬영 데이터 추가 +
+좌우 반전 증강(E4)** 이다.
 
-키포인트 추출(p1)과 후처리(p1_2)까지 끝냈고 학습(p2~p4)은 진행 중이다.
-클래스당 영상이 2편 이상 모이면 p2부터 바로 돌아간다.
+## 1. 결과 요약
 
-## 1. 환경
+테스트는 학습·검증에 한 번도 쓰지 않은 사람 2명(p1, p4)의 직접 촬영 영상 18편(905구간)이다.
+
+| 실험 | 바꾼 것 | 테스트 구간 정확도 | 테스트 영상 정확도 |
+|---|---|---|---|
+| E0 | 제공 베이스라인 MLP, 원본 좌표 | 78.3% | 77.8% |
+| E1 | 입력: 시점 정규화 | 91.3% (seed 3회 88.8 ± 2.8) | 94.4% |
+| E2 | 모델: 1D-CNN / GRU | 85.2% / 70.4% | 88.9% / 72.2% |
+| E3 | 데이터: 직접 촬영 p2·p3 학습 추가 | 89.5 ± 1.2% (seed 3회) | 96.3% |
+| **E4 (최종)** | 학습: 좌우 반전 증강 | **90.2 ± 1.4%** (seed 3회) | **98.1%** |
+
+- 사람 한 명씩 빼는 교차검증(LOSO): 87.1 ± 12.0% → 반전 증강 후 89.7 ± 10.3%
+- 가장 많이 헷갈린 쌍은 **런지 → 점핑잭**이고, 오른쪽을 보고 찍은 사람(p2, p4)의 측면·대각선 런지에 몰려 있다.
+- 그림: `results/figures/` (실험 비교, 시점별 정확도, 혼동 행렬, LOSO 히트맵, 실패 클립 타임라인)
+- 실험별 상세: `results/<실험>/` (metrics.json, 혼동 행렬, 학습 곡선, 영상별 예측 per_video.csv), 요약표 `results/experiments.csv`
+
+## 2. 환경
 
 ```bash
 conda create -n ai_ml_final python=3.10 -y
@@ -16,59 +31,82 @@ conda activate ai_ml_final
 pip install -r requirements.txt
 ```
 
-Python 3.10, macOS (Apple M1 Pro)에서 작업했다.
-mediapipe를 0.10.21로 고정해야 하는 이유는 부록 1절에 적어 두었다.
+Python 3.10, macOS (Apple M1 Pro)에서 작업했고, Linux(Python 3.10, CPU)에서도 아래 명령 그대로 재현을 확인했다.
+mediapipe는 0.10.21로 고정해야 한다(1.x에서 `mp.solutions`가 제거됨, 부록 참고).
 
-## 2. 실행 순서
+## 3. 재실행 순서
 
-원본 영상은 이 레포에 없다. 개인정보와 저작권 문제로 `data/raw_videos/`를
-`.gitignore` 처리했고 키포인트 파일만 올려 두었다. 그래서 재현은 p1_2부터 시작한다.
+원본 영상은 개인정보·저작권 때문에 올리지 않았고 **키포인트(npz)만** 올렸다. 그래서 재현은 p2부터 바로 된다.
 
-```bash
-cd scripts
+| 단계 | 스크립트 | 하는 일 | 필요한 것 |
+|---|---|---|---|
+| p1 | `p1_create_raw_keypoints.py` | 영상 → MediaPipe 3D 키포인트(npz) | 원본 영상 (레포에 없음) |
+| p1_2 | `p1_2_post_processing.py` | 후처리 비교(3차 과제). 학습 입력에는 쓰지 않음 | 키포인트 |
+| p2 | `p2_create_dataset.py` | 30프레임 구간(stride 15)으로 자르고 **영상·사람 단위**로 분할 | 키포인트 |
+| p3 | `p3_train.py` | 학습·평가, 결과 저장 | p2 결과 |
+| p4 | `p4_demo.py` | 처음 보는 영상에 예측을 그려 MP4로 저장 | 영상 + 모델 |
+| p5, p6 | `p5_analyze.py`, `p6_report_figures.py` | 시점·사람별 표, 보고서 그림 | p3 결과 |
 
-# ① 영상에서 키포인트 추출 (영상을 따로 준비한 경우에만)
-python p1_create_raw_keypoints.py --class-name squat --url "영상 URL"
-
-# ② 후처리: 결측 보간, 메디안 필터, Savitzky-Golay, 높이 보정
-python p1_2_post_processing.py --preset all
-
-# ③ 데이터셋 생성 (labels.json 포함)
-python p2_create_dataset.py
-
-# ④ MLP 학습, checkpoints/best_mlp.pth 저장
-python p3_train_mlp.py
-
-# ⑤ 추론
-python p4_predict.py
-```
-
-p2는 클래스당 영상이 최소 2편 있어야 돌아간다. train/val을 프레임이 아니라 영상
-단위로 나누기 때문이다. 한 영상의 프레임이 양쪽에 섞이면 데이터 누수가 생겨서
-정확도가 100%로 나온다.
-
-데모는 후처리 전후를 3D로 비교해서 보여준다.
+### 학습 명령 (레포 루트에서)
 
 ```bash
-python p1_2_post_processing.py --preset ours --visualize 영상이름
+# 최종 모델 E4: 테스트 = p1, p4 / 학습 = 유튜브 + 직접 촬영 p2, p3 / 좌우 반전 증강
+python scripts/p2_create_dataset.py --test-subjects p1 p4 --include-self
+python scripts/p3_train.py --tag E4_mirror_s42 --model mlp --feature norm --mirror --seed 42
+
+# 베이스라인 E0: 학습 = 유튜브만, 원본 좌표
+python scripts/p2_create_dataset.py --test-subjects p1 p4
+python scripts/p3_train.py --tag E0_baseline_test --model mlp --feature raw
+
+# 보고서의 모든 실험(E0~E4, seed 반복, LOSO)과 그림을 한 번에 (CPU 약 10분)
+bash scripts/run_all.sh
 ```
 
-실행하면 http://localhost:8080 에서 viser 뷰어가 열린다.
+결과는 `results/<tag>/`, 모델은 `checkpoints/<tag>.pth`에 저장된다.
 
-## 3. 결과
+**재현 시 참고:** seed를 고정해도 컴퓨터·PyTorch 버전에 따라 1회 실행 값은 몇 %p 달라진다.
+맥(M1)에서 E4 seed 42/1/2는 88.6 / 91.0 / 90.9%, Linux CPU에서는 92.6 / 86.7 / 90.8%였다
+(평균 90.2 ± 1.4% vs 90.0 ± 2.4%). 그래서 보고서는 1회 값이 아니라 seed 3회 평균 ± 표준편차로 비교한다.
 
-아직 학습을 돌리지 못했다. 지금 가진 키포인트는 squat 1편(254프레임),
-lunge 1편(954프레임)이고 jumping_jack은 없다. 영상을 더 모은 뒤 정확도와
-confusion matrix를 `results/`에 넣을 예정이다.
+### 데모 실행
 
-데이터 준비 단계에서 측정한 수치는 부록 5절에 정리되어 있다.
+```bash
+# 원본 영상으로 (MediaPipe 실행 후 예측, 약 1분)
+python scripts/p4_demo.py --video 내영상.mp4 --true lunge
 
-## 4. 레포에 올리지 않은 것
+# 이미 뽑아 둔 키포인트 재사용 (data/self_keypoints에 같은 이름이 있을 때)
+python scripts/p4_demo.py --video data/self_train_videos/lunge/p4_lunge_side.MOV --use-saved --true lunge
+```
 
-* `data/raw_videos/` : 원본 영상, 개인정보와 저작권 때문에 제외
-* `data/processed/`, `data/dataset/`, `data/unity_demo/` : 위 명령으로 다시 만들어진다
-* `data/MNIST/` : 수업 예제 데이터셋 (64MB)
-* `checkpoints/` : 학습 결과물, 최종 제출 때 작은 가중치만 포함할 예정
+`results/demo/<영상이름>_demo.mp4`가 만들어진다. 화면에는 관절, 예측 라벨, 세 클래스의 확신도 막대,
+맞음(초록)·틀림(빨강) 테두리, 영상 전체의 구간별 예측 띠가 표시된다. `--true`를 빼면 테두리는 회색이다.
+기본 모델은 `checkpoints/E4_final.pth`(= E4_mirror_s42)이다.
+
+## 4. 데이터
+
+| 구분 | 사람 | 영상 | 역할 |
+|---|---|---|---|
+| 유튜브 | 15명 내외 | 클래스당 5편, 총 15편 (`data/raw_keypoints/`) | 학습 4편 + 검증 1편 (클래스마다) |
+| 직접 촬영 p2, p3 | 친구 2명 (장소 2곳) | 1인 9편 (3동작 × 정면·측면·대각선) | 학습 |
+| 직접 촬영 p1, p4 | 본인, 친구 1명 (장소 2곳) | 1인 9편 | **테스트 전용** |
+
+- 유튜브 출처(URL, 사용 구간, 검출률): `data/sources.csv`
+- 직접 촬영 키포인트: `data/self_keypoints/<클래스>/p<N>_<클래스>_<front|side|diag>.npz`
+- 1080p 30fps, 카메라 높이 약 1m, 거리 2.5~3m. 사람·장소·촬영 세션이 학습과 테스트에서 겹치지 않는다.
+
+## 5. 폴더 구조
+
+```
+scripts/        p1 ~ p6, common.py(구간 자르기·시점 정규화·좌우 반전), models.py(MLP/CNN/GRU), run_all.sh
+data/           raw_keypoints/(유튜브), self_keypoints/(직접 촬영), sources.csv
+checkpoints/    실험별 학습된 모델 (.pth), E4_final.pth = 최종 모델
+results/        실험별 결과, experiments.csv, figures/
+report/         3차 과제 그림
+utils/          수업 제공 3D 뷰어
+```
+
+레포에 올리지 않은 것: 원본·데모 영상(`data/raw_videos/`, `data/self_train_videos/`, `*.mp4`, `*.mov`),
+다시 만들 수 있는 산출물(`data/dataset/`, `data/processed/`, `data/unity_demo/`), 수업 예제 MNIST.
 
 ---
 

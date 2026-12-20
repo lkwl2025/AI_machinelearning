@@ -1,0 +1,10 @@
+split,class,videos,windows
+train,jumping_jack,10,400
+train,lunge,10,533
+train,squat,10,437
+val,jumping_jack,1,104
+val,lunge,1,20
+val,squat,1,58
+test,jumping_jack,6,245
+test,lunge,6,357
+test,squat,6,303

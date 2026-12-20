@@ -1,25 +1,22 @@
 # AI & ML 기말 프로젝트 — Video-based Human Action Recognition
-# Python 3.10 (conda env: ai_ml_final) / macOS Apple Silicon
-#
+# Python 3.10 (conda env: ai_ml_final)
 # 설치:  pip install -r requirements.txt
-# 검증:  pip list --not-required --format=freeze   (버전이 다르면 아래를 고칠 것)
 
-# --- 키포인트 추출 (p1) ---
+# --- 키포인트 추출 (p1), 데모 (p4) ---
 mediapipe==0.10.21          # 1.x에서 mp.solutions 제거됨 — 반드시 고정
 opencv-python==4.11.0.86
 numpy<2                     # mediapipe 0.10.x가 numpy 1.x 기준 빌드
-pytubefix                   # YouTube 영상 다운로드
+pytubefix                   # YouTube 영상 다운로드 (p1)
 
-# --- 후처리 / 분석 (p1_2, a3_*) ---
+# --- 후처리 / 분석 (p1_2, p5, p6) ---
 scipy
 pandas
 matplotlib
 tqdm
 
 # --- 학습 / 평가 (p2 ~ p4) ---
-torch                       # TODO: pip list로 실제 버전 확인 후 ==x.y.z 로 고정
-torchvision                 # TODO: 동일
-scikit-learn                # confusion_matrix, classification_report
+torch==2.14.1                  # 맥 M1과 Linux CPU에서 확인
+scikit-learn                # confusion_matrix, f1_score
 
-# --- 3D 시각화 (utils/viser_test.py) ---
+# --- 3D 시각화 (utils/viser_test.py, 3차 과제) ---
 viser
