@@ -73,6 +73,9 @@ def extract_3d_keypoints(video_path, out_dir=RAW_KEYPOINT_DIR, name="Data",
     cap = cv2.VideoCapture(video_path)
     if not cap.isOpened():
         raise RuntimeError(f"cannot open video: {video_path}")
+    # 휴대폰 세로 영상(회전 메타데이터 90°)을 똑바로 세워서 읽는다.
+    # 이게 없으면 사람이 옆으로 누운 이미지가 MediaPipe에 들어간다.
+    cap.set(cv2.CAP_PROP_ORIENTATION_AUTO, 1)
 
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
     width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))

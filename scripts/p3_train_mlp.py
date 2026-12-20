@@ -64,7 +64,10 @@ def main():
     )
 
     # Create MLP model
-    model = ActionMLP().to(device)
+    import json
+    with open(DATA_DIR / "labels.json", encoding="utf-8") as f:
+        labels = json.load(f)
+    model = ActionMLP(num_classes=len(labels)).to(device)
 
     criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.Adam(
